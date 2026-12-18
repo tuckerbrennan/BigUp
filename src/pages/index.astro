@@ -48,29 +48,17 @@ const services = [
 
 const industries = [
   {
-    id: 'bars',
-    label: 'Bars & Nightlife',
-    title: 'Pack the room, run the night.',
-    text: 'Tools for bars, lounges, and venues that live on events, regulars, and a packed calendar.',
+    id: 'bars-restaurants',
+    label: 'Bars & Restaurants',
+    title: 'Fill the seats, keep the menu right, run the night.',
+    text: 'For bars, restaurants, lounges, and cafés, where the menu changes, the calendar is packed, and the website, the register, and the staff all need to tell the same story.',
     ideas: [
-      'Event calendar with ticketing, RSVPs, and QR check-in at the door',
-      'Open mic signups, trivia team registration, and table reservations',
-      'Drink menus that update everywhere from one place, including a photo of the board',
-      'Staff tools by venue and role, with photo galleries managers approve before they go live',
-      'Guest lists, VIP and bottle service requests, and private event inquiries',
-    ],
-  },
-  {
-    id: 'restaurants',
-    label: 'Restaurants & Cafés',
-    title: 'Menus, bookings, and orders that stay in sync.',
-    text: 'For restaurants, cafés, caterers, and food producers who need the website, the POS, and the kitchen telling the same story.',
-    ideas: [
-      'Menu management: snap a photo, review the items and prices, publish to web and app',
-      'Reservations, waitlists, and catering inquiry forms that land in one place',
+      'Update your menu from a photo: we read the items and prices, you check them, and it goes live on your website and app',
+      'Event calendar with tickets, RSVPs, open mic signups, trivia teams, and QR check-in at the door',
+      'Reservations, waitlists, private event and catering requests that land in one place',
       'Online ordering and pickup that goes straight to your register',
-      'Custom mobile apps for loyalty, specials, and push notifications',
-      'Multi-location sites where each spot manages its own hours and specials',
+      'Staff tools for each location, where managers approve photos and changes before the public sees them',
+      'Your own app for specials, loyalty, and announcements to regulars',
     ],
   },
   {
@@ -115,7 +103,7 @@ const steps = [
       <div class="wrap">
         <p class="eyebrow">Apps · Websites · Connecting your systems</p>
         <h1>Software built from the ground up, <em>and connected to everything else.</em></h1>
-        <p class="lede">Big Up! Solutions builds custom apps, websites, and integrations for bars, restaurants, retailers, and the small businesses that keep a neighborhood going. No tech background needed: you tell us how your business runs and what you wish it did, and we handle the rest, from the first sketch to the day it goes live.</p>
+        <p class="lede">Big Up! Solutions builds custom apps, websites, and integrations for bars, restaurants, and retail shops. No tech background needed: you tell us how your business runs and what you wish it did, and we handle the rest, from the first sketch to the day it goes live.</p>
         <div class="cta-row">
           <a href="#contact" class="btn">Talk about a project</a>
           <a href="#services" class="btn btn-ghost">See what we build</a>
@@ -150,8 +138,8 @@ const steps = [
     <section id="industries" class="section alt">
       <div class="wrap">
         <p class="eyebrow">Who we build for</p>
-        <h2>Made for bars, restaurants, and retail.</h2>
-        <p class="lede">We know the rhythm of hospitality and retail: the menu that changed this morning, the event that sold out, the order waiting at the counter. Here is a taste of what we build.</p>
+        <h2>Built for bars, restaurants, and retail.</h2>
+        <p class="lede">These are the businesses we know best. We know the rhythm: the menu that changed this morning, the event that sold out, the order waiting at the counter. Here is a taste of what we build.</p>
         <div class="industry-tabs">
           {industries.map((i) => <a href={`#${i.id}`}>{i.label}</a>)}
         </div>
