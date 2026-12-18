@@ -44,6 +44,19 @@ const services = [
       'Menus, products, and prices that stay the same on every site and app',
     ],
   },
+  {
+    id: 'dashboards',
+    tag: '04',
+    title: 'Dashboards & ROI',
+    lead: 'See what is working, in plain numbers.',
+    body: 'We pull the numbers from your register, website, and apps into one simple screen, so owners and managers can see sales, traffic, and results without digging through reports.',
+    points: [
+      'Daily sales, best sellers, and slow hours at a glance',
+      'See which events, specials, and promotions actually paid off',
+      'Compare locations, shifts, and weeks side by side',
+      'Track the return on what we build, so you know it was worth it',
+    ],
+  },
 ];
 
 const industries = [
@@ -91,6 +104,7 @@ const steps = [
       <nav>
         <a href="#services">Services</a>
         <a href="#industries">Industries</a>
+        <a href="#roi">Dashboards</a>
         <a href="#process">Process</a>
         <a href="#about">About</a>
         <a href="#contact" class="btn btn-sm">Start a project</a>
@@ -120,8 +134,8 @@ const steps = [
     <section id="services" class="section">
       <div class="wrap">
         <p class="eyebrow">What we do</p>
-        <h2>Three things, done well.</h2>
-        <div class="grid-3">
+        <h2>Everything your business runs on, built to fit.</h2>
+        <div class="grid-4">
           {services.map((s) => (
             <article class="card" id={s.id}>
               <span class="tag">{s.tag}</span>
@@ -154,6 +168,35 @@ const steps = [
               <ul class="checks">{i.ideas.map((x) => <li>{x}</li>)}</ul>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="roi" class="section roi">
+      <div class="wrap roi-inner">
+        <div>
+          <p class="eyebrow">Dashboards & ROI</p>
+          <h2>Know what your money is doing.</h2>
+          <p class="lede">Every project comes with a way to measure it. We build simple dashboards for owners and managers that turn the data you already have into answers: what sold, what worked, and what to do next week.</p>
+          <ul class="checks">
+            <li>One screen instead of five reports from five systems</li>
+            <li>Works on your phone, so you can check in from anywhere</li>
+            <li>Built around the questions you actually ask, in your words</li>
+          </ul>
+        </div>
+        <div class="dash" aria-hidden="true">
+          <div class="dash-head"><span>This week</span><span class="dot"></span></div>
+          <div class="kpis">
+            <div><small>Sales</small><b>$18,420</b><em>+12%</em></div>
+            <div><small>Covers</small><b>1,236</b><em>+8%</em></div>
+            <div><small>Trivia night</small><b>$2,310</b><em>+31%</em></div>
+          </div>
+          <div class="bars">
+            {[38, 52, 46, 61, 74, 92, 80].map((h, i) => (
+              <div class="bar"><span style={`height:${h}%`}></span><small>{['M','T','W','T','F','S','S'][i]}</small></div>
+            ))}
+          </div>
+          <p class="dash-note">Example dashboard</p>
         </div>
       </div>
     </section>
