@@ -89,6 +89,13 @@ const industries = [
   },
 ];
 
+const packageWeeks = [
+  ['Week 1', 'Scoping session', 'We sit down together and figure out what you need. You talk, we listen and ask the right questions. Then we sketch the screens.'],
+  ['End of week 1', 'Wireframe review', 'We meet again to walk through simple drawings of every screen, so you can see how it will work before anything is built.'],
+  ['Weeks 2–3', 'Development', 'Two weeks of building. You can follow along on a private preview site.'],
+  ['Week 4', 'Test & deliver', 'You try it out, we make your fixes, and we hand it over. Phone apps may need a few extra days for Apple and Google to approve them.'],
+];
+
 const steps = [
   ['Listen & scope', 'We start with a conversation about your business and what you wish worked better. No tech knowledge needed, just tell us how your day goes.'],
   ['Written plan & timeline', 'You get a statement of work (SOW): a plain-English plan that spells out what we will build, when, and what it costs. No surprises.'],
@@ -104,6 +111,7 @@ const steps = [
       <nav>
         <a href="#services">Services</a>
         <a href="#industries">Industries</a>
+        <a href="#package">1-Month Package</a>
         <a href="#roi">Dashboards</a>
         <a href="#process">Process</a>
         <a href="#about">About</a>
@@ -169,6 +177,20 @@ const steps = [
             </article>
           ))}
         </div>
+      </div>
+    </section>
+
+    <section id="package" class="section package">
+      <div class="wrap">
+        <p class="eyebrow">The one-month package</p>
+        <h2>From idea to launch in about 30 days.</h2>
+        <p class="lede">A simple, fixed path for small businesses. You always know what happens next and when.</p>
+        <ol class="timeline">
+          {packageWeeks.map(([when, title, text]) => (
+            <li><span class="when">{when}</span><h3>{title}</h3><p>{text}</p></li>
+          ))}
+        </ol>
+        <a href="#contact" class="btn">Start with a scoping session</a>
       </div>
     </section>
 
