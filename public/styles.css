@@ -101,3 +101,5 @@ h3{font-size:22px;letter-spacing:-.01em;margin:8px 0}
 .pkg-head p{color:#b8c2d3;margin:0}
 .pkg .timeline{margin:24px 0 0}
 .pkg-note{color:#b8c2d3;margin:40px 0 24px}
+.logo img{display:block;height:46px;width:auto}
+.footer .logo img{height:38px}
