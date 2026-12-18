@@ -1,0 +1,15 @@
+---
+import type { Tool } from '../data/tools';
+interface Props { tools: Tool[] }
+const { tools } = Astro.props;
+---
+<ul class="tools">
+  {tools.map((t) => (
+    <li title={t.name}>
+      {t.svg
+        ? <svg viewBox="0 0 24 24" aria-hidden="true" style={`color:${t.color}`}><path d={t.svg} fill="currentColor" /></svg>
+        : <span class="mono" aria-hidden="true">{t.name[0]}</span>}
+      <span>{t.name}</span>
+    </li>
+  ))}
+</ul>

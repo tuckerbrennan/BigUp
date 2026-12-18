@@ -1,0 +1,40 @@
+---
+import IndustryPage from '../components/IndustryPage.astro';
+import { tool } from '../data/tools';
+
+const areas = [
+  {
+    title: 'Reservations',
+    text: 'Bookings, waitlists, and private events in one place, synced with your website and Google.',
+    tools: [tool('OpenTable'), tool('Resy'), tool('Google', 'siGoogle'), tool('Yelp', 'siYelp')],
+  },
+  {
+    title: 'Point of sale (POS)',
+    text: 'Your register is the heart of the business. We connect it to your menu, website, and reports.',
+    tools: [tool('Toast'), tool('Square', 'siSquare'), tool('Clover'), tool('Lightspeed')],
+  },
+  {
+    title: 'Online ordering',
+    text: 'Orders from your website and app go straight to the kitchen and the register, with no retyping.',
+    tools: [tool('Toast'), tool('Square', 'siSquare'), tool('Stripe', 'siStripe'), tool('Google', 'siGoogle')],
+  },
+  {
+    title: 'Delivery',
+    text: 'Keep menus, prices, and hours the same on every delivery app, and see all your orders together.',
+    tools: [tool('DoorDash', 'siDoordash'), tool('Uber Eats', 'siUbereats'), tool('Grubhub'), tool('Postmates', 'siPostmates')],
+  },
+  {
+    title: 'Marketing',
+    text: 'Post specials and events once and share them everywhere, plus emails and texts to your regulars.',
+    tools: [tool('Instagram', 'siInstagram'), tool('Facebook', 'siFacebook'), tool('TikTok', 'siTiktok'), tool('Mailchimp', 'siMailchimp'), tool('Google Maps', 'siGooglemaps')],
+  },
+];
+---
+<IndustryPage
+  title="Bars & Restaurants | Big Up! Solutions"
+  description="Big Up! Solutions connects reservations, POS, online ordering, delivery, and marketing tools for bars and restaurants in Monmouth and Ocean counties, NJ."
+  eyebrow="Bars & Restaurants"
+  heading="Your reservations, register, orders, and marketing, finally working together."
+  lede="You already pay for a lot of tools. We connect them so a change in one place shows up everywhere, and you spend less time on screens and more time with guests."
+  areas={areas}
+/>

@@ -1,0 +1,30 @@
+---
+import IndustryPage from '../components/IndustryPage.astro';
+import { tool } from '../data/tools';
+
+const areas = [
+  {
+    title: 'Online store',
+    text: 'Set up or connect your online store, so products, prices, and stock match what is on your shelves.',
+    tools: [tool('Shopify', 'siShopify'), tool('WooCommerce', 'siWoocommerce'), tool('BigCommerce', 'siBigcommerce'), tool('Squarespace', 'siSquarespace'), tool('Wix', 'siWix'), tool('Etsy', 'siEtsy')],
+  },
+  {
+    title: 'Point of sale (POS): connect or switch',
+    text: 'Connect your register to your online store, or move to a new one. We bring your products and customers over and double-check everything before you switch.',
+    tools: [tool('Square', 'siSquare'), tool('Shopify POS', 'siShopify'), tool('Clover'), tool('Lightspeed')],
+  },
+  {
+    title: 'Marketing',
+    text: 'Share new arrivals and sales on social media and by email, straight from your product list.',
+    tools: [tool('Instagram', 'siInstagram'), tool('Facebook', 'siFacebook'), tool('TikTok', 'siTiktok'), tool('Mailchimp', 'siMailchimp'), tool('Google', 'siGoogle')],
+  },
+];
+---
+<IndustryPage
+  title="Retail | Big Up! Solutions"
+  description="Big Up! Solutions connects online stores, POS systems, and marketing tools for retail shops in Monmouth and Ocean counties, NJ."
+  eyebrow="Retail"
+  heading="One store, in person and online, without doing everything twice."
+  lede="We connect your online store, your register, and your marketing so your products, prices, and stock stay in sync, and your customers always see what you actually have."
+  areas={areas}
+/>

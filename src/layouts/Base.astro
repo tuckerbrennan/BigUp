@@ -1,0 +1,52 @@
+---
+interface Props { title?: string; description?: string }
+const {
+  title = 'Big Up! Solutions | App Development, Web Development & Integration',
+  description = 'Big Up! Solutions builds custom apps, websites, and integrations that connect the tools small businesses and founder-led teams already use. Proudly serving Monmouth and Ocean counties, New Jersey.',
+} = Astro.props;
+const env = import.meta.env.PUBLIC_SITE_ENV ?? 'dev';
+const isProd = env === 'prod';
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{isProd ? title : `[DEV] ${title}`}</title>
+    <meta name="description" content={description} />
+    {isProd ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    {!isProd && <div class="env-banner">Development site · not the live Big Up! Solutions site</div>}
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="/" class="logo" aria-label="Big Up! Solutions home"><img src="/logo/big-up-logo.svg" alt="Big Up! Solutions" width="278" height="104" /></a>
+        <nav>
+          <a href="/#services">Services</a>
+          <a href="/bars-restaurants/" class={path.startsWith('/bars-restaurants') ? 'active' : ''}>Bars &amp; Restaurants</a>
+          <a href="/retail/" class={path.startsWith('/retail') ? 'active' : ''}>Retail</a>
+          <a href="/#package">Packages</a>
+          <a href="/#about">About</a>
+          <a href="/#contact" class="btn btn-sm">Start a project</a>
+        </nav>
+      </div>
+    </header>
+    <slot />
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span class="logo"><img src="/logo/big-up-logo.svg" alt="Big Up! Solutions" width="278" height="104" /></span>
+        <span>A proud New Jersey company serving Monmouth &amp; Ocean counties</span>
+        <span>© {new Date().getFullYear()} Big Up! Solutions LLC</span>
+      </div>
+    </footer>
+  </body>
+</html>

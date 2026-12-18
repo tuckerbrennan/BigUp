@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import ToolRow from './ToolRow.astro';
+import type { Tool } from '../data/tools';
+interface Area { title: string; text: string; tools: Tool[] }
+interface Props { title: string; description: string; eyebrow: string; heading: string; lede: string; areas: Area[] }
+const { title, description, eyebrow, heading, lede, areas } = Astro.props;
+---
+<Base title={title} description={description}>
+  <main>
+    <section class="hero hero-sm">
+      <div class="wrap">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1>{heading}</h1>
+        <p class="lede">{lede}</p>
+        <a href="/#contact" class="btn">Talk about your business</a>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="wrap">
+        <p class="eyebrow">What we connect</p>
+        <h2>Works with the tools you already use.</h2>
+        <div class="areas">
+          {areas.map((a) => (
+            <article class="area">
+              <div>
+                <h3>{a.title}</h3>
+                <p>{a.text}</p>
+              </div>
+              <ToolRow tools={a.tools} />
+            </article>
+          ))}
+        </div>
+        <p class="fineprint">Don't see your tool? Ask us. If it has a way to connect, we can almost always build against it. Logos are the property of their owners and do not imply endorsement.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap roi-inner">
+        <div>
+          <p class="eyebrow">See the results</p>
+          <h2>One dashboard for all of it.</h2>
+          <p class="lede">Once your tools are connected, we can pull the numbers into one simple screen, so you can see what is selling and what is paying off.</p>
+        </div>
+        <div>
+          <a href="/#package" class="btn btn-lg">See our 1- and 3-month packages</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
