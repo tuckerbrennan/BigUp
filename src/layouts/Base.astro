@@ -1,0 +1,30 @@
+---
+interface Props { title?: string; description?: string }
+const {
+  title = 'Big Up! Solutions | App Development, Web Development & Integration',
+  description = 'Big Up! Solutions builds custom apps, websites, and integrations that connect the tools small businesses and founder-led teams already use. New Jersey / Remote.',
+} = Astro.props;
+const env = import.meta.env.PUBLIC_SITE_ENV ?? 'dev';
+const isProd = env === 'prod';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{isProd ? title : `[DEV] ${title}`}</title>
+    <meta name="description" content={description} />
+    {isProd ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    {!isProd && <div class="env-banner">Development site · not the live Big Up! Solutions site</div>}
+    <slot />
+  </body>
+</html>

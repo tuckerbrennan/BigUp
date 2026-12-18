@@ -1,0 +1,226 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Set PUBLIC_CONTACT_EMAIL in the hosting environment (Amplify env vars).
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? '';
+
+const services = [
+  {
+    id: 'apps',
+    tag: '01',
+    title: 'App Development',
+    lead: 'Custom apps built around how your business actually runs.',
+    body: 'From an iPhone prototype to internal staff tools, we design and ship apps that replace spreadsheets, scattered inboxes, and manual workarounds.',
+    points: [
+      'Mobile and web apps, from prototype to launch',
+      'Behind-the-scenes tools for your team, where owners, managers, and staff each see only what they need',
+      'A simple approve button, so nothing goes public until you say so',
+      'Smart features that save real time, like reading a photo of your menu so you do not have to retype it',
+    ],
+  },
+  {
+    id: 'web',
+    tag: '02',
+    title: 'Web Development',
+    lead: 'Fast, clear websites that do a job, not just sit there.',
+    body: 'Marketing sites, booking pages, and online stores that are easy to update and connected to the rest of your tools.',
+    points: [
+      'Business websites and landing pages',
+      'Online stores with checkout, payments, shipping, or local pickup',
+      'Event calendars, ticketing, reservations, and QR check-in',
+      'Your web address and business email, set up and working properly',
+    ],
+  },
+  {
+    id: 'integration',
+    tag: '03',
+    title: 'Integration',
+    lead: 'Get your systems talking to each other.',
+    body: 'Your register, website, online store, and email often do not share information, so you end up typing the same thing twice. We connect them so a change in one place shows up everywhere, and the busywork happens on its own.',
+    points: [
+      'Connect your register (POS), online store, customer list, and inventory',
+      'Move your data from an old system to a new one, cleaned up and double-checked',
+      'Automatic replies, reminders, and follow-ups so no customer slips through the cracks',
+      'Menus, products, and prices that stay the same on every site and app',
+    ],
+  },
+];
+
+const industries = [
+  {
+    id: 'bars',
+    label: 'Bars & Nightlife',
+    title: 'Pack the room, run the night.',
+    text: 'Tools for bars, lounges, and venues that live on events, regulars, and a packed calendar.',
+    ideas: [
+      'Event calendar with ticketing, RSVPs, and QR check-in at the door',
+      'Open mic signups, trivia team registration, and table reservations',
+      'Drink menus that update everywhere from one place, including a photo of the board',
+      'Staff tools by venue and role, with photo galleries managers approve before they go live',
+      'Guest lists, VIP and bottle service requests, and private event inquiries',
+    ],
+  },
+  {
+    id: 'restaurants',
+    label: 'Restaurants & Cafés',
+    title: 'Menus, bookings, and orders that stay in sync.',
+    text: 'For restaurants, cafés, caterers, and food producers who need the website, the POS, and the kitchen telling the same story.',
+    ideas: [
+      'Menu management: snap a photo, review the items and prices, publish to web and app',
+      'Reservations, waitlists, and catering inquiry forms that land in one place',
+      'Online ordering and pickup that goes straight to your register',
+      'Custom mobile apps for loyalty, specials, and push notifications',
+      'Multi-location sites where each spot manages its own hours and specials',
+    ],
+  },
+  {
+    id: 'retail',
+    label: 'Retail',
+    title: 'One catalog, every channel.',
+    text: 'For independent shops and growing retailers selling in store and online.',
+    ideas: [
+      'Online stores with checkout, payments, shipping, or local pickup',
+      'Help choosing and setting up a register system (POS) that works with your online store',
+      'Supplier sheets and product photos turned into reviewed catalog updates',
+      'A single pickup queue that notifies customers when orders are ready',
+      'Moving your products and customers off an old system, checked before you switch',
+    ],
+  },
+];
+
+const steps = [
+  ['Listen & scope', 'We start with a conversation about your business and what you wish worked better. No tech knowledge needed, just tell us how your day goes.'],
+  ['Written plan & timeline', 'You get a statement of work (SOW): a plain-English plan that spells out what we will build, when, and what it costs. No surprises.'],
+  ['Milestones', 'We break the work into steps. At each one you can try it out on a private preview site and tell us what to change.'],
+  ['Launch', 'When you are happy, it goes live. We can host and look after it for you, or set it up in your own accounts. Your call.'],
+  ['Ongoing support', 'Need changes later, or a hand when something breaks? Support hours are available after launch for an additional fee.'],
+];
+---
+<Base>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="/" class="logo" aria-label="Big Up! Solutions home">Big Up!<span> Solutions</span></a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="btn btn-sm">Start a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Apps · Websites · Connecting your systems</p>
+        <h1>Software built from the ground up, <em>and connected to everything else.</em></h1>
+        <p class="lede">Big Up! Solutions builds custom apps, websites, and integrations for bars, restaurants, retailers, and the small businesses that keep a neighborhood going. No tech background needed: you tell us how your business runs and what you wish it did, and we handle the rest, from the first sketch to the day it goes live.</p>
+        <div class="cta-row">
+          <a href="#contact" class="btn">Talk about a project</a>
+          <a href="#services" class="btn btn-ghost">See what we build</a>
+        </div>
+        <ul class="pillrow">
+          <li>No tech knowledge required</li><li>Built from the ground up</li>
+          <li>Collaborative, direct access</li>
+          <li>Hosted by us or by you</li>
+          <li>New Jersey / Remote</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="wrap">
+        <p class="eyebrow">What we do</p>
+        <h2>Three things, done well.</h2>
+        <div class="grid-3">
+          {services.map((s) => (
+            <article class="card" id={s.id}>
+              <span class="tag">{s.tag}</span>
+              <h3>{s.title}</h3>
+              <p class="card-lead">{s.lead}</p>
+              <p>{s.body}</p>
+              <ul class="checks">{s.points.map((p) => <li>{p}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="industries" class="section alt">
+      <div class="wrap">
+        <p class="eyebrow">Who we build for</p>
+        <h2>Made for bars, restaurants, and retail.</h2>
+        <p class="lede">We know the rhythm of hospitality and retail: the menu that changed this morning, the event that sold out, the order waiting at the counter. Here is a taste of what we build.</p>
+        <div class="industry-tabs">
+          {industries.map((i) => <a href={`#${i.id}`}>{i.label}</a>)}
+        </div>
+        <div class="industries">
+          {industries.map((i) => (
+            <article class="industry" id={i.id}>
+              <div>
+                <span class="tag">{i.label}</span>
+                <h3>{i.title}</h3>
+                <p>{i.text}</p>
+              </div>
+              <ul class="checks">{i.ideas.map((x) => <li>{x}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section dream">
+      <div class="wrap">
+        <h2>If you can dream it, we can build it.</h2>
+        <p class="lede">Don't see your idea above? That's the point. Every app and site we make is built from the ground up on modern technology, around your business, not squeezed into a template.</p>
+        <a href="#contact" class="btn btn-lg">Tell us the dream</a>
+      </div>
+    </section>
+
+    <section id="process" class="section">
+      <div class="wrap">
+        <p class="eyebrow">How we work together</p>
+        <h2>Clear scope. Visible milestones. Your call on the rest.</h2>
+        <p class="lede">We are collaborative by default and adapt to what each client needs, whether that is a weekly call, a shared board, or a quick text when something comes up.</p>
+        <ol class="steps">
+          {steps.map(([t, d], i) => (
+            <li><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="wrap about">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>Built by an operator who writes the code.</h2>
+        </div>
+        <div>
+          <p>Big Up! Solutions LLC is the development and consulting practice of <a href="https://tuckerbrennan.com">Tucker Brennan</a>, based in New Jersey and working remotely with clients across the U.S.</p>
+          <p>Tucker brings nearly two decades across operations, technology, and consulting, including work as a Director of Operations and a Technical Solution Architect, and experience in regulated technology and life sciences software, where rigor and documentation matter.</p>
+          <p>That background shapes every build we do: start from the real workflow, ship something people will actually use, and leave it documented so your team is never stuck.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <h2>Have an app, a site, or a tangle of tools to connect?</h2>
+        <p class="lede">Tell us what you are dreaming up or trying to fix. You will hear back within 1 to 2 business days with next steps.</p>
+        {email
+          ? <a class="btn btn-lg" href={`mailto:${email}?subject=Big%20Up!%20project%20inquiry`}>Email {email}</a>
+          : <a class="btn btn-lg" href="https://tuckerbrennan.com/#contact">Get in touch</a>}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="logo">Big Up!<span> Solutions</span></span>
+      <span>App development, web development &amp; integration · New Jersey / Remote</span>
+      <span>© {new Date().getFullYear()} Big Up! Solutions LLC</span>
+    </div>
+  </footer>
+</Base>
