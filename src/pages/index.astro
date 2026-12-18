@@ -89,11 +89,31 @@ const industries = [
   },
 ];
 
-const packageWeeks = [
-  ['Week 1', 'Scoping session', 'We sit down together and figure out what you need. You talk, we listen and ask the right questions. Then we sketch the screens.'],
-  ['End of week 1', 'Wireframe review', 'We meet again to walk through simple drawings of every screen, so you can see how it will work before anything is built.'],
-  ['Weeks 2–3', 'Development', 'Two weeks of building. You can follow along on a private preview site.'],
-  ['Week 4', 'Test & deliver', 'You try it out, we make your fixes, and we hand it over. Phone apps may need a few extra days for Apple and Google to approve them.'],
+const packages = [
+  {
+    id: 'one-month',
+    name: '1-Month Package',
+    title: 'Small project, fast launch.',
+    best: 'Best for a single app, website, or tool with a clear goal.',
+    weeks: [
+      ['Week 1', 'Scoping session', 'We sit down together and figure out what you need. You talk, we listen and ask the right questions. Then we sketch the screens.'],
+      ['End of week 1', 'Wireframe review', 'We meet again to walk through simple drawings of every screen, so you can see how it will work before anything is built.'],
+      ['Weeks 2–3', 'Development', 'Two weeks of building. You can follow along on a private preview site.'],
+      ['Week 4', 'Test & deliver', 'You try it out, we make your fixes, and we hand it over. Phone apps may need a few extra days for Apple and Google to approve them.'],
+    ],
+  },
+  {
+    id: 'three-month',
+    name: '3-Month Package',
+    title: 'Bigger build, done in stages.',
+    best: 'Best for multiple locations, several connected systems, or an app plus a website plus dashboards.',
+    weeks: [
+      ['Month 1', 'Scope, plan & design', 'Scoping sessions with you and your team, a written plan and timeline, and wireframes for every screen, reviewed together before we build.'],
+      ['Month 2', 'Build in milestones', 'We build in two-week milestones. At the end of each one you try the new pieces on the preview site and tell us what to change.'],
+      ['Month 3', 'Connect, measure & test', 'We connect your register, online store, and other systems, set up your management dashboards, and you and your staff test everything.'],
+      ['End of month 3', 'Launch & training', 'We go live, train your team, and hand over simple instructions. Phone apps may need a few extra days for app store approval.'],
+    ],
+  },
 ];
 
 const steps = [
@@ -111,7 +131,7 @@ const steps = [
       <nav>
         <a href="#services">Services</a>
         <a href="#industries">Industries</a>
-        <a href="#package">1-Month Package</a>
+        <a href="#package">Packages</a>
         <a href="#roi">Dashboards</a>
         <a href="#process">Process</a>
         <a href="#about">About</a>
@@ -182,14 +202,24 @@ const steps = [
 
     <section id="package" class="section package">
       <div class="wrap">
-        <p class="eyebrow">The one-month package</p>
-        <h2>From idea to launch in about 30 days.</h2>
-        <p class="lede">A simple, fixed path for small businesses. You always know what happens next and when.</p>
-        <ol class="timeline">
-          {packageWeeks.map(([when, title, text]) => (
-            <li><span class="when">{when}</span><h3>{title}</h3><p>{text}</p></li>
-          ))}
-        </ol>
+        <p class="eyebrow">Packages</p>
+        <h2>A clear path from idea to launch.</h2>
+        <p class="lede">Pick the size that fits. Either way, you always know what happens next and when, and every package ends with something real in your hands.</p>
+        {packages.map((pk) => (
+          <div class="pkg" id={pk.id}>
+            <div class="pkg-head">
+              <span class="tag">{pk.name}</span>
+              <h3>{pk.title}</h3>
+              <p>{pk.best}</p>
+            </div>
+            <ol class="timeline">
+              {pk.weeks.map(([when, title, text]) => (
+                <li><span class="when">{when}</span><h3>{title}</h3><p>{text}</p></li>
+              ))}
+            </ol>
+          </div>
+        ))}
+        <p class="pkg-note">Need ongoing help after launch? Support hours are available for an additional fee.</p>
         <a href="#contact" class="btn">Start with a scoping session</a>
       </div>
     </section>

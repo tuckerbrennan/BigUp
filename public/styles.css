@@ -96,3 +96,8 @@ h3{font-size:22px;letter-spacing:-.01em;margin:8px 0}
 .package .btn{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 @media (max-width:900px){.timeline{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.timeline{grid-template-columns:1fr}}
+.pkg{margin-top:48px}
+.pkg-head h3{color:#fff;font-size:28px;letter-spacing:-.02em;margin:12px 0 6px}
+.pkg-head p{color:#b8c2d3;margin:0}
+.pkg .timeline{margin:24px 0 0}
+.pkg-note{color:#b8c2d3;margin:40px 0 24px}
