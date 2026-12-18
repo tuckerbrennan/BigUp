@@ -125,21 +125,6 @@ const steps = [
 ];
 ---
 <Base>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a href="/" class="logo" aria-label="Big Up! Solutions home"><img src="/logo/big-up-logo.svg" alt="Big Up! Solutions" width="278" height="104" /></a>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#industries">Industries</a>
-        <a href="#package">Packages</a>
-        <a href="#roi">Dashboards</a>
-        <a href="#process">Process</a>
-        <a href="#about">About</a>
-        <a href="#contact" class="btn btn-sm">Start a project</a>
-      </nav>
-    </div>
-  </header>
-
   <main>
     <section class="hero">
       <div class="wrap">
@@ -183,7 +168,7 @@ const steps = [
         <h2>Built for bars, restaurants, and retail.</h2>
         <p class="lede">These are the businesses we know best. We know the rhythm: the menu that changed this morning, the event that sold out, the order waiting at the counter. Here is a taste of what we build.</p>
         <div class="industry-tabs">
-          {industries.map((i) => <a href={`#${i.id}`}>{i.label}</a>)}
+          {industries.map((i) => <a href={`/${i.id}/`}>{i.label} →</a>)}
         </div>
         <div class="industries">
           {industries.map((i) => (
@@ -193,7 +178,7 @@ const steps = [
                 <h3>{i.title}</h3>
                 <p>{i.text}</p>
               </div>
-              <ul class="checks">{i.ideas.map((x) => <li>{x}</li>)}</ul>
+              <div><ul class="checks">{i.ideas.map((x) => <li>{x}</li>)}</ul><a class="more" href={`/${i.id}/`}>See the tools we connect →</a></div>
             </article>
           ))}
         </div>
@@ -299,11 +284,4 @@ const steps = [
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span class="logo"><img src="/logo/big-up-logo.svg" alt="Big Up! Solutions" width="278" height="104" /></span>
-      <span>A proud New Jersey company serving Monmouth &amp; Ocean counties</span>
-      <span>© {new Date().getFullYear()} Big Up! Solutions LLC</span>
-    </div>
-  </footer>
 </Base>

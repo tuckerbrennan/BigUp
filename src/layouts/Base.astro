@@ -6,7 +6,8 @@ const {
 } = Astro.props;
 const env = import.meta.env.PUBLIC_SITE_ENV ?? 'dev';
 const isProd = env === 'prod';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -26,6 +27,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     {!isProd && <div class="env-banner">Development site · not the live Big Up! Solutions site</div>}
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="/" class="logo" aria-label="Big Up! Solutions home"><img src="/logo/big-up-logo.svg" alt="Big Up! Solutions" width="278" height="104" /></a>
+        <nav>
+          <a href="/#services">Services</a>
+          <a href="/bars-restaurants/" class={path.startsWith('/bars-restaurants') ? 'active' : ''}>Bars &amp; Restaurants</a>
+          <a href="/retail/" class={path.startsWith('/retail') ? 'active' : ''}>Retail</a>
+          <a href="/#package">Packages</a>
+          <a href="/#about">About</a>
+          <a href="/#contact" class="btn btn-sm">Start a project</a>
+        </nav>
+      </div>
+    </header>
     <slot />
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span class="logo"><img src="/logo/big-up-logo.svg" alt="Big Up! Solutions" width="278" height="104" /></span>
+        <span>A proud New Jersey company serving Monmouth &amp; Ocean counties</span>
+        <span>© {new Date().getFullYear()} Big Up! Solutions LLC</span>
+      </div>
+    </footer>
   </body>
 </html>

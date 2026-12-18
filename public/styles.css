@@ -103,3 +103,17 @@ h3{font-size:22px;letter-spacing:-.01em;margin:8px 0}
 .pkg-note{color:#b8c2d3;margin:40px 0 24px}
 .logo img{display:block;height:46px;width:auto}
 .footer .logo img{height:38px}
+.nav nav a.active{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.hero-sm{padding:80px 0 72px}
+.hero-sm h1{font-size:clamp(36px,5vw,60px);max-width:20ch}
+.areas{display:grid;gap:16px;margin-top:36px}
+.area{display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px}
+.area h3{margin:0 0 6px}
+.area p{color:var(--muted);margin:0}
+.tools{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.tools li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}
+.tools svg{width:20px;height:20px;flex:none}
+.tools .mono{width:20px;height:20px;border-radius:6px;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:800}
+.fineprint{color:var(--muted);font-size:14px;margin:24px 0 0;max-width:70ch}
+.more{display:inline-block;margin-top:18px;font-weight:700}
+@media (max-width:900px){.area{grid-template-columns:1fr;gap:16px;padding:24px}.nav nav a:not(.btn){display:none}}
